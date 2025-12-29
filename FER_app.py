@@ -102,6 +102,8 @@ def main():
             if not ret:
                 break
             
+            frame = cv2.flip(frame, 1)
+            
             gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
             faces = face_classifier.detectMultiScale(gray, scaleFactor=1.3, minNeighbors=5)
             
@@ -135,7 +137,7 @@ def main():
                 label = EMOTION_LABELS.get(label_idx, 'Unknown')
                 text = f"{label} ({conf*100:.1f}%)"
                 
-                cv2.rectangle(frame, (x, y), (x + w, y + h), (45, 200, 255), 2)
+                cv2.rectangle(frame, (x, y), (x + w, y + h), (255, 20, 55), 2)
                 cv2.putText(frame, text, (x, y - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (0, 255, 255), 2)
 
             cv2.imshow('Real-time Emotion Recognition (Multiprocess)', frame)
